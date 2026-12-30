@@ -249,7 +249,8 @@ a { color: inherit; }
 
 .hero__location {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: clamp(15px, 1.5vw, 18px); /* same as .partners__title */
+  line-height: 1.6;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-bright);
@@ -849,12 +850,20 @@ a { color: inherit; }
 
 .hero__curator {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: clamp(15px, 1.5vw, 18px); /* same as .partners__title */
+  line-height: 1.6;
+  text-wrap: balance;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   font-weight: 700;
   color: #ffffff;
   margin: 10px 0 28px;
+}
+
+/* On phones each part takes its own line, so no name or city splits. */
+@media (max-width: 720px) {
+  .hero__part { display: block; }
+  .hero__dot, .hero__curator br { display: none; }
 }
 
 /* Arielle's transparent gramophone lockup sits on the site's deepest green. */
